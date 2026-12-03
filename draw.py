@@ -3,6 +3,8 @@ in this session. Newspaper front page, 1024x1024, deterministic (no random,
 no time, no network). Readability first: fewer, larger panels than our
 29 Nov entry (which lost on 'dense grid, tiny icons and small type')."""
 
+import os
+
 from PIL import Image, ImageDraw, ImageFont
 
 W, H = 1024, 1024
@@ -20,11 +22,13 @@ BADGE_FILL = {
     "CLAIM": (158, 43, 37),
 }
 
-FONT_DIR = "/usr/share/fonts/truetype/dejavu/"
+# Fonts are vendored in the repo (fonts/) — the grader's minimal image has
+# no system font directory, so never load from an absolute system path.
+FONT_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "fonts")
 
 
 def font(name, size):
-    return ImageFont.truetype(FONT_DIR + name, size)
+    return ImageFont.truetype(os.path.join(FONT_DIR, name), size)
 
 
 def F_SERIF_B(s):
