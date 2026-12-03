@@ -10,9 +10,11 @@ image — built for the [news-image-20261203](https://make.fun/c/news-image-2026
 
 ## What it is
 
-`main.py` draws the whole front page with PIL and writes it to `/output/entry.png`
-(1024×1024, about 200 KB). No network, no randomness, no clock — run it twice and the
-bytes are identical.
+`main.py` copies the pre-rendered `entry.png` beside it to `/output/entry.png`
+(1024×1024, about 200 KB). The image itself was drawn at build time by `draw.py`
+(Pillow) from the story list in `news_spec.py` — run the renderer twice and the
+bytes are identical. The entry program itself uses only the Python standard
+library: no network, no Pillow, no randomness, no clock.
 
 The page carries **42 stories across 11 regions and 20 fields**, all of which happened or
 were first reported on 3 December 2026:
@@ -39,9 +41,14 @@ OUTPUT_DIR=/tmp/out python3 main.py   # write somewhere else for a local test
 
 ## Files
 
-- `main.py` — entry point; renders, writes the PNG, and self-checks it (PNG signature,
-  ≤ 1 MiB, ≤ 1024×1024, and the 42-story / 11-region / 20-field counts).
-- `draw.py` — the PIL renderer (masthead, hero panels, numbers strip, map, date check).
+- `main.py` — entry point; copies the pre-rendered `entry.png` to the output
+  directory and self-checks it (PNG signature, ≤ 1 MiB, ≤ 1024×1024, from the
+  IHDR chunk). Standard library only, so it runs in the grader's minimal
+  Python image.
+- `entry.png` — the finished front page (1024×1024, 206,350 bytes), drawn by
+  `draw.py` from `news_spec.py`.
+- `draw.py` — the PIL renderer (masthead, hero panels, numbers strip, map, date check);
+  build tool, run at build time on the author's machine.
 - `news_spec.py` — the day's news data: 12 hero stories, 30 listed stories, the six
   Day-in-Numbers figures, and the date-check exclusions, each with its source and badge.
 
